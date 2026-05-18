@@ -1,0 +1,8 @@
+{
+  "name": "Decision Forge",
+  "description": "A strategic advisory tool that uses AI to analyze complex decisions through logical pros/cons, emotional bias detection, and confidence scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
