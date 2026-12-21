@@ -1,222 +1,37 @@
 # Decision Forge
 
-Strategic clarity for difficult decisions.
+**Version 2 · Weighted comparison** &nbsp; / &nbsp; [Try it in your browser](https://dnti07.github.io/resume/studio/forge.html) &nbsp; / &nbsp; [Version 1 · Original application](https://github.com/dnti07/Decision-Forger/tree/v1-original)
 
-Decision Forge is an AI-powered decision analysis web application built using Google AI Studio and Gemini models as part of my exploration into modern AI-assisted software development workflows.
+A worksheet for choosing between projects, plans or purchases. Start with the worked example, then build a comparison around your own priorities.
 
-This project experiments with “vibe coding” — the process of transforming ideas into working software through natural language prompting, rapid iteration, and AI-guided development.
+![Decision matrix with a copper balance comparing the weighted scores of two example projects](docs/preview.jpg)
 
-The goal was simple:
+## Read the balance
 
-> Can AI help structure difficult human decisions in a calmer, clearer, and more analytical way?
+1. Name two to four alternatives. Add up to eight criteria.
+2. Set each weight from 1 to 5. Give each choice a rating between 0 and 10. Higher always means a better fit. For cost, rate **affordability** so a more affordable option scores higher.
+3. Open the decision brief to see how the ranking changes when each criterion is removed in turn. Export the plain-text worksheet before leaving.
 
----
+The score equals the sum of each rating multiplied by its weight, divided by total weight. In the example, the recorder earns (7 × 5 + 9 × 3 + 8 × 2 + 7 × 4) ÷ 14 = 7.57. The higher score tips the balance down. The two highest options are shown, with ties resolved in entry order for the drawing. Scores reflect your assumptions. They do not measure the probability of success.
 
-# Why I Built This
+## Run locally
 
-As a student, I noticed that difficult decisions often become mentally exhausting because emotions, uncertainty, pressure, and overthinking start colliding together.
+Use Node.js 22.18+ or 24 and the committed lockfile.
 
-Most people:
-- compare choices emotionally,
-- ignore long-term consequences,
-- overlook opportunity costs,
-- or get trapped in analysis paralysis.
-
-I wanted to experiment with whether AI could function as a structured thinking assistant rather than just another chatbot.
-
-Decision Forge was created to:
-- organize decision-making,
-- reduce mental clutter,
-- visualize trade-offs,
-- and encourage clearer thinking.
-
----
-
-# Understanding Vibe Coding
-
-This project was built using a workflow often referred to as “vibe coding.”
-
-Instead of manually building every component from scratch, vibe coding focuses on:
-- directing AI systems using natural language,
-- iterating rapidly,
-- refining outputs,
-- debugging generated code,
-- and translating ideas into functional software quickly.
-
-The developer becomes:
-- the architect,
-- product thinker,
-- tester,
-- and decision-maker,
-while AI assists with implementation and acceleration.
-
-This project was part of my broader interest in understanding how AI is reshaping software creation and digital problem-solving.
-
----
-
-# Built With
-
-- Google AI Studio
-- Gemini Models
-- React + Vite
-- Tailwind CSS
-- Motion Libraries
-- Express.js
-- Recharts
-
----
-
-# Features
-
-## Multidimensional Decision Analysis
-
-Decision Forge evaluates choices through multiple perspectives, including:
-
-- Pros and cons
-- Long-term impact
-- Opportunity cost
-- Emotional bias detection
-- Strategic trade-off analysis
-- Confidence scoring
-
----
-
-## Modern Strategic Interface
-
-The interface was designed to feel:
-- calm,
-- focused,
-- minimal,
-- and analytical.
-
-The goal was to reduce decision fatigue rather than overwhelm users with clutter.
-
----
-
-## Responsive Experience
-
-The application is optimized for:
-- desktop,
-- tablet,
-- and mobile devices.
-
----
-
-# Example Use Cases
-
-- Choosing between university programs
-- Career pathway comparison
-- Startup or project evaluation
-- Academic decision-making
-- Productivity strategy planning
-- Long-term goal analysis
-
----
-
-# Prompt Engineering Process
-
-One of the most important parts of this project was learning how prompt quality directly affects software quality.
-
-Below is an example of one of the core prompts used during development:
-
-## Initial Build Prompt
-
-```text
-Build a clean and modern web app called “Decision Forge” using Google AI Studio.
-
-The purpose of the app is to help users make difficult decisions with more clarity and structure.
-
-The app should:
-- compare two or more choices,
-- analyze long-term impact,
-- identify emotional bias,
-- estimate opportunity cost,
-- provide logical pros and cons,
-- generate a confidence score for each option.
-
-The interface should feel calm, intelligent, and minimal rather than flashy.
-
-Include:
-- a decision input area,
-- expandable analysis sections,
-- simple charts or scoring visuals,
-- mobile responsiveness.
-
-The tone of the AI responses should feel thoughtful and analytical, like a strategic advisor rather than a chatbot.
+```sh
+npm ci
+npm run dev
 ```
 
----
+Open [127.0.0.1:8723](http://127.0.0.1:8723/). Use `npm test` for the scoring and export tests, `npm run lint` for TypeScript checks and `npm run build` followed by `npm start` for the production build.
 
-# What I Learned
+The worksheet lives in memory. For an optional second opinion, configure `GEMINI_API_KEY` in a local, ignored `.env` file and restart the server. The brief sends only the question and option names when requested. Model output is separate from the calculation. Avoid sensitive information and check the provider’s terms before use. The public browser edition runs locally without the AI service.
 
-Through this project, I learned:
+## Implementation
 
-- how AI-assisted app development workflows function,
-- how prompt precision changes outputs,
-- how rapidly prototypes can be built using AI tools,
-- how to iterate visually and structurally,
-- and how modern developers increasingly act as system directors rather than only manual coders.
+- [model.ts](src/model.ts) contains the weighted mean, ordering and report export.
+- [Studio.tsx](src/Studio.tsx) renders the matrix, animated SVG instrument and sensitivity check.
+- [server.ts](server.ts) keeps provider credentials on the server. Keep it on loopback. Public hosting needs access controls and rate limits.
+- [Classic AI workspace](http://127.0.0.1:8723/?mode=classic) loads separately. Its AI-generated confidence estimates are independent of V2’s weighted scores.
 
-I also learned that:
-> vague prompts create vague software.
-
-Clear communication produces better systems.
-
----
-
-# Challenges Faced
-
-Some challenges during development included:
-
-- refining generated UI structure,
-- improving visual consistency,
-- reducing generic AI-generated design patterns,
-- handling inconsistent outputs,
-- and balancing speed with usability.
-
----
-
-# Responsible Use
-
-Decision Forge is designed as a structured thinking assistant and reflection tool.
-
-**Important notes:**
-- AI-generated outputs may contain inaccuracies or oversimplifications.
-- The app should not be treated as legal, medical, financial, or psychological advice.
-- Users should avoid entering highly sensitive personal information.
-- Final decisions should always involve human judgment and real-world context.
-
----
-
-# Why Google AI Studio?
-
-Google AI Studio made rapid experimentation extremely accessible.
-
-Using Gemini models directly through AI Studio allowed fast iteration, quick testing, and smooth prototype development without requiring complex infrastructure setup during early-stage prototyping.
-
-The speed of idea-to-prototype development was one of the most interesting parts of building this application.
-
----
-
-# Future Improvements
-
-Potential future upgrades include:
-
-- historical comparison tracking,
-- deeper visualization systems,
-- collaborative decision sessions,
-- memory/context retention,
-- advanced scoring models,
-- and personalized decision frameworks.
-
----
-
-# Final Thoughts
-
-This project was less about building a perfect product and more about understanding the evolving relationship between humans and AI-assisted creation.
-
-AI can now help transform ideas into working systems within minutes.
-
-**The real challenge is no longer only coding —**
-It's thinking clearly, communicating precisely, and designing useful systems.
-
+By [Mohammad Hammad Faridi](https://github.com/dnti07) · [Software license](LICENSE) · [Font licenses](public/fonts)

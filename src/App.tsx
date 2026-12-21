@@ -321,7 +321,7 @@ export default function App() {
                           return null;
                         }}
                       />
-                      <Bar dataKey="score" radius={[0, 10, 10, 0]} barSize={24} background={{ fill: 'rgba(255,255,255,0.02)', radius: [0, 10, 10, 0] }}>
+                      <Bar dataKey="score" radius={[0, 10, 10, 0]} barSize={24} background={{ fill: 'rgba(255,255,255,0.02)', radius: 10 }}>
                         {chartData.map((entry, index) => (
                           <Cell 
                             key={`cell-${index}`} 
