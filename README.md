@@ -1,5 +1,7 @@
 # Decision Forge
 
+**[How the code works](CODE_GUIDE.md)** · Calculate the sample scores and find the criterion that changes the winner.
+
 **Version 2 · Weighted comparison** &nbsp; / &nbsp; [Try it in your browser](https://dnti07.github.io/resume/studio/forge.html) &nbsp; / &nbsp; [Version 1 · Original application](https://github.com/dnti07/Decision-Forger/tree/v1-original)
 
 A worksheet for choosing between projects, plans or purchases. Start with the worked example, then build a comparison around your own priorities.
